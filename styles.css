@@ -5,22 +5,43 @@
 }
 
 @font-face {
+    font-family: "General Sans";
+    font-style: normal;
+    font-weight: 400;
     font-display: swap;
+    src: url("assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
     font-family: "General Sans";
     font-style: normal;
     font-weight: 500;
-    src:url(assets/GeneralSans_Complete/Fonts/OTF/GeneralSans-Medium.otf),
-        url(assets/GeneralSans_Complete/Fonts/OTF/GeneralSans-Regular.otf);
+    font-display: swap;
+    src: url("assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Medium.woff2") format("woff2");
 }
 
+@font-face {
+    font-family: "General Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Semibold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "General Sans";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Bold.woff2") format("woff2");
+}
 
 html, body{
     width: 100%;
-    height: 100%;
-    /* overflow: hidden; */
-    /* scroll-behavior: smooth; */
+    min-height: 100%;
+    overflow-x: clip;
     background-color: black;
-    font-family: 'GeneralSans', sans-serif;
+    font-family: "General Sans", system-ui, sans-serif;
 }
 
 *::selection {
@@ -29,48 +50,75 @@ html, body{
 }
 
 #loader{
-    height: 100vh;
-    width: 100%;
-    background-color: rgba(218, 218, 218, 0.739);
     position: fixed;
-    z-index: 99;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #dadada;
+    z-index: 1000;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    border-radius: 2px;
-    cursor: none;
+    gap: 1.75rem;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-#loader h1{
-    font-size: 1.1vw;
-    font-weight: bold;
+#loader.is-done {
+    transform: translateY(-100%);
+    pointer-events: none;
 }
 
-#percentage{
-    font-size: 1.1vw;
-    font-weight: bold;
+#name h1{
+    margin: 0;
+    font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: 0.46em;
+    text-indent: 0.46em;
+}
+
+#percentage h1{
+    margin: 0;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
 }
 
 .custom-loader {
-    width:120px;
-    height:12px;
-    border-radius: 20px;
-    border: 0.5px solid;
+    width: min(78vw, 520px);
+    height: 2px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.16);
     position: relative;
-  }
-  .custom-loader::before {
-    content:"";
+    overflow: visible;
+}
+.custom-loader::before {
+    content: "";
     position: absolute;
-    margin:2px;
-    inset:0 100% 0 0;
+    top: 50%;
+    left: 0;
+    height: 4px;
+    width: calc(100% * var(--progress, 0) / 100);
     border-radius: inherit;
-    background:#000;
-    animation:p6 3s infinite;
-  }
-  @keyframes p6 {
-      100% {inset:0}
-  }
+    background: #111;
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.28);
+    transform: translateY(-50%);
+}
+.custom-loader::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(100% * var(--progress, 0) / 100);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #111;
+    box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.08);
+    transform: translate(-50%, -50%);
+}
 
 #minicircle {
     display: flex;
@@ -99,43 +147,41 @@ html, body{
 a {
     position: relative;
     text-decoration: none;
-  }
-  
-/* Modified to apply to all anchor tags */
-a::before {
-    content: '';
+}
+
+a::after {
+    content: "";
     position: absolute;
-    z-index: -1;
+    left: 0;
+    bottom: 0;
     width: 0;
     height: 2px;
-    background-color: #fff;
-    bottom: -1px;
-    left: 0;
-    transition: width 0.3s ease-out; 
+    background: currentColor;
+    pointer-events: none;
+    transition: width 0.3s ease;
 }
 
-/* Modified to apply hover effect to all anchor tags */
-a:hover::before {
-    width: 100%; 
+a:hover::after,
+a:focus-visible::after {
+    width: 100%;
 }
 
-  a i.ri-arrow-right-up-fill::before {
+a i.ri-arrow-right-up-fill::before {
     content: "\279A";
-    transition: 1s smooth;
+    transition: transform 0.3s ease;
 }
 
 a:hover i.ri-arrow-right-up-fill::before {
-    content: "\279E"; 
-    transition: 1s smooth;
+    content: "\279E";
 }
 
 #main{
-    width: 100vh;
+    width: 100%;
     background-color: black;
 }
 
 #page1{
-    width: 100vw;
+    width: 100%;
     height: 100vh;
     background-color: black;
     color: #fff;
@@ -143,8 +189,8 @@ a:hover i.ri-arrow-right-up-fill::before {
 }
 
 #nav{ 
-    width: 100vw;
-    padding: 3vw 3vw;
+    width: 100%;
+    padding: clamp(1.25rem, 3vw, 3rem) clamp(1rem, 3vw, 3rem);
     color: #fff;
     display: flex;
     align-items: center;
@@ -155,37 +201,77 @@ a:hover i.ri-arrow-right-up-fill::before {
 #nav a{
     text-decoration: none;
     text-transform: uppercase;
-    font-size: 1.3vw;
+    font-size: clamp(0.9rem, 1.3vw, 1.15rem);
     color: #fff;
 }
 
-.dropmenu {
-    text-decoration: none;
-    color: #000;
-    padding: 10px 20px;
-    border: none;
-    cursor: pointer;
+.dropdown {
     position: relative;
 }
 
+.dropmenu {
+    color: #fff;
+    background: transparent;
+    border: 0;
+    padding: 0.4rem 0;
+    font: inherit;
+    font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
 .dropdown-content {
-    display: none;
     position: absolute;
-    max-width: 160px;
-    color: #000;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    top: 100%;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    min-width: max-content;
+    padding-top: 12px;
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 30;
 }
 
-.dropdown-content a {
-    display: block;
-    padding-top: 20px;
-    padding-right: 15px;
-    text-decoration: none;
-    color: #000;
+.dropdown.is-open .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
 }
 
-.dropdown:hover .dropdown-content {
+#nav .dropdown-content a {
+    position: relative;
     display: block;
+    width: fit-content;
+    overflow: visible;
+    margin: 0;
+    padding: 0.35rem 0;
+    background: transparent;
+    border: 0;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    z-index: 0;
+}
+
+#nav .dropdown-content a:last-child {
+    border: 0;
+}
+
+#nav .dropdown-content a:hover,
+#nav .dropdown-content a:focus-visible {
+    color: #fff;
 }
 
 #heading{
@@ -194,15 +280,15 @@ a:hover i.ri-arrow-right-up-fill::before {
 
 #heading h1{
     margin-left: 3vw;
-    font-size: 9vw;
+    font-size: clamp(2.15rem, 6.2vw, 6.4rem);
     line-height: 1;
     opacity: .6;
-    font-weight: 900;
+    font-weight: 700;
     text-transform: uppercase;
 }
 
 #heading #secondh1{
-    margin-left: 15vw; 
+    margin-left: 8vw; 
 }
 
 .blocktext{
@@ -213,8 +299,9 @@ a:hover i.ri-arrow-right-up-fill::before {
 }
 
 .blocktext h5{
+    margin-top: clamp(0.85rem, 1.8vw, 1.6rem);
     text-align: right;
-    font-size: 1.1vw;
+    font-size: clamp(0.72rem, 1.1vw, 0.95rem);
     text-transform: uppercase;
 }
 
@@ -227,7 +314,7 @@ a:hover i.ri-arrow-right-up-fill::before {
 }
 
 #sideheading h5{
-    font-size: 1.1vw;
+    font-size: clamp(0.72rem, 1.1vw, 0.95rem);
     text-align: right;
     text-transform: uppercase;
     margin-top: .5vw;
@@ -235,16 +322,18 @@ a:hover i.ri-arrow-right-up-fill::before {
 }
 
 #page1footer{
-    width: 100vw;
+    width: 100%;
     position: absolute;
     bottom:2vw;
-    padding: 0 3vw;
+    padding: 0 clamp(1rem, 3vw, 3rem);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
 }
 
-#page1footer a{
+#page1footer a,
+#page1footer span{
     color: #fff;
     text-transform: uppercase;
     text-decoration: none;
@@ -259,23 +348,22 @@ a:hover i.ri-arrow-right-up-fill::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2vw;
-    height: 2vw;
+    width: clamp(1.6rem, 2vw, 2rem);
+    height: clamp(1.6rem, 2vw, 2rem);
     border-radius: 50%;
     background-color: #888;
     color: black;
 }
 
 #page2{
-    width: 100vw;
-    /* height: 100vh; */
+    width: 100%;
     background-color: black;
     color: #fff;
 }
 
 #projects h1{
     color: #fff;
-    font-size: 4.5vw;
+    font-size: clamp(2rem, 4.5vw, 4.5rem);
     text-transform: uppercase;
     display: flex;
     align-items: center;
@@ -286,7 +374,8 @@ a:hover i.ri-arrow-right-up-fill::before {
 }
 
 #elementsection{
-    width: 90vw;
+    width: min(90vw, 1200px);
+    margin-inline: auto;
     color: #fff;
 }
 
@@ -300,14 +389,17 @@ a:hover i.ri-arrow-right-up-fill::before {
     align-items: center;
     justify-content: space-between;
     border-top: 1px solid #888;
-    border-bottom: 1px solid #888;
     padding-top: 3vw;
     padding-bottom: 3vw;
     position: relative;
 }
 
+.element:last-child {
+    border-bottom: 1px solid #888;
+}
+
 .element h1{
-    font-size: 6.5vw;
+    font-size: clamp(1.65rem, 5.2vw, 5rem);
     line-height: 1;
     opacity: .6;
     font-weight: 600;
@@ -315,17 +407,18 @@ a:hover i.ri-arrow-right-up-fill::before {
 }
 
 .element h5{
-    font-size: 1vw;
+    font-size: clamp(0.75rem, 1vw, 0.95rem);
     text-transform: uppercase;
 }
 
 .element img{
-    height: 35vh;
-    width: 30vw;
-    pointer-events: none;
     position: absolute;
-    transform: translate(-50%, -50%);
-    z-index: 500;
+    top: 0;
+    left: 0;
+    width: min(28vw, 420px);
+    height: auto;
+    pointer-events: none;
+    z-index: 2;
     opacity: 0;
 }
 
@@ -340,11 +433,11 @@ a:hover i.ri-arrow-right-up-fill::before {
     color: white;
     text-decoration: none;
     text-transform: uppercase;
-    font-size: 1.1vw;
+    font-size: clamp(0.72rem, 1.1vw, 0.95rem);
 }
 
 #page3{
-    width: 100vw;
+    width: 100%;
     background-color: black;
     color: white;
 }
@@ -352,55 +445,159 @@ a:hover i.ri-arrow-right-up-fill::before {
 #aboutme{
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
+    gap: 4.5rem;
     padding: 8vw;
-    padding-left: 35vw;
-    padding-right: 15vw;
+    padding-left: 18vw;
+    padding-right: 12vw;
     background-color: black;
     color: #fff;
 }
 
-#imageabout img{
-    width: 17vw;
-    height: 17vw;
-    border-radius: 50%;
-    overflow: hidden;
-    margin-bottom: 3vw;
-    filter: grayscale(100%);
-    position: relative;
+#imageabout {
+    flex-shrink: 0;
 }
 
-.image {
-    width: 100%;
-    height: 100%;
+#imageabout img{
+    display: block;
+    width: min(17vw, 220px);
+    height: min(17vw, 220px);
+    border-radius: 50%;
     object-fit: cover;
-    position: absolute;
-  }
+    filter: grayscale(100%);
+}
+
+#textabout {
+    max-width: 34rem;
+}
 
 #textabout p{
-    font-size: 1.2vw;
+    font-size: clamp(0.95rem, 1.15vw, 1.15rem);
     font-weight: 400;
-    line-height: 2vw;
-    margin-bottom: 2vw;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
 }
 
 #textabout h5{
-    font-size: 0.9vw;
-    line-height: 2vw;
+    font-size: clamp(0.75rem, 0.9vw, 0.9rem);
+    line-height: 1.6;
     opacity: .6;
     text-transform: uppercase;
 }
 
-#contact-me-button{
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+#contact-me-button,
+#intro-button{
+    display: inline-block;
     text-decoration: none;
     text-transform: uppercase;
     background-color: black;
     color: #fff;
-    font-size: 1.3vw;
+    font: inherit;
+    font-size: clamp(0.85rem, 1.3vw, 1rem);
     cursor: pointer;
     border: 1.5px solid #fff;
     border-radius: 100px;
-    padding: 0.5vw 1.5vw;
+    padding: 0.55rem 1.2rem;
+}
+
+#intro-button{
+    background-color: #fff;
+    color: #000;
+}
+
+.intro-dialog{
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+}
+
+.intro-dialog[hidden]{
+    display: none;
+}
+
+.intro-dialog__backdrop{
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+
+.intro-dialog__panel{
+    position: relative;
+    width: 88vw;
+    height: 80vh;
+    overflow: auto;
+    background: rgba(13, 13, 13, 0.92);
+    color: #fff;
+    border: 1px solid #2a2a2a;
+    padding: clamp(1.5rem, 3vw, 3rem);
+    z-index: 1;
+}
+
+.intro-dialog__close{
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    border-radius: 100px;
+    font: inherit;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+}
+
+.intro-dialog__panel h2{
+    margin: 0 0 2rem;
+    font-size: clamp(2rem, 4vw, 4.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.intro-copy{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+}
+
+.intro-copy h3{
+    margin: 0 0 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.intro-copy p{
+    margin: 0 0 1rem;
+    font-size: clamp(1rem, 1.05vw, 1.08rem);
+    line-height: 1.7;
+}
+
+.intro-copy p:last-child{
+    margin-bottom: 0;
+}
+
+@media (max-width: 800px) {
+    .intro-copy{
+        grid-template-columns: 1fr;
+    }
 }
 
 #contact-me-button:hover{
@@ -409,15 +606,29 @@ a:hover i.ri-arrow-right-up-fill::before {
     border: 1.5px solid black;  
 }
 
+#contact-me-button::after,
+#contact-me-button:hover::after,
+#contact-me-button:focus-visible::after{
+    display: none;
+}
+
+#intro-button:hover{
+    color: #fff;
+    background-color: #000;
+    border-color: #fff;
+}
+
 #skills{
-    font-size: 1.5vw;
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
     font-weight: 400;
-    margin-left: 3vw;
+    margin-top: 2.5vw;
+    margin-left: clamp(1rem, 3vw, 3rem);
+    margin-right: 1rem;
 }
 
 #skills h5{
-    font-size: 0.9vw;
-    line-height: 2vw;
+    font-size: clamp(0.75rem, 0.9vw, 0.9rem);
+    line-height: 1.6;
     opacity: .6;
     text-transform: uppercase;
 }
@@ -429,33 +640,31 @@ a:hover i.ri-arrow-right-up-fill::before {
 #scrollup{
     text-decoration: none;
     display: flex;
-    float: right;
-    padding: 0 3vw;
+    justify-content: flex-end;
+    padding: 4vw 3vw 0;
     gap: 0.5vw;
-    padding-top: 8.5vw;
 }
 
 .circle2{
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2vw;
-    height: 2vw;
+    width: clamp(1.6rem, 2vw, 2rem);
+    height: clamp(1.6rem, 2vw, 2rem);
     border-radius: 50%;
     background-color: #888;
     color: black;
 }
 
 #page3footer{
-    width: 100vw;
-    bottom:2vw;
-    padding: 0 3vw;
-    padding-top: 1.5vw;
-    padding-bottom: 1.5vw;
+    width: 100%;
+    padding: 1.5rem clamp(1rem, 3vw, 3rem);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 #footerleft{
@@ -466,7 +675,7 @@ a:hover i.ri-arrow-right-up-fill::before {
 }
 
 #footerleft h3{
-    font-size: 1.1vw;
+    font-size: clamp(0.72rem, 1.1vw, 0.95rem);
 }
 
 #footerright{
@@ -478,116 +687,148 @@ a:hover i.ri-arrow-right-up-fill::before {
 .footer-anchor{
     text-decoration: none;
     color: #fff;
-    font-size: 1.1vw;
+    font-size: clamp(0.72rem, 1.1vw, 0.95rem);
     text-transform: uppercase;
 }
 
-.footer-anchor{
-    position: relative;
-    text-decoration: none;
-  }
-  
-  .footer-anchor::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    width: 0;
-    height: 2px;
-    background-color: #fff;
-    bottom: -1px;
-    left: 0;
-    transition: width 0.3s ease; 
-  }
-  
-  .footer-anchor:hover::before {
-    width: 100%; 
-  }
-
-  .footer-anchor i.ri-arrow-right-up-fill::before {
-    content: "\279A";
-    transition: 1s smooth;
+@media (max-width: 1100px) {
+    #aboutme{
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 4.5rem 6vw;
+        gap: 1.75rem;
+    }
+    #imageabout img{
+        width: 180px;
+        height: 180px;
+    }
+    #textabout{
+        max-width: none;
+    }
+    #heading #secondh1{
+        margin-left: 4vw;
+    }
+    .intro-dialog__panel{
+        width: 92vw;
+    }
 }
 
-.footer-anchor:hover i.ri-arrow-right-up-fill::before {
-    content: "\279E"; 
-    transition: 1s smooth;
-}
-
-@media (max-width: 480px) {
-    #main{
-        overflow-x: hidden;
-        width: auto;
-        min-height: 100vh;
-        overflow-y: auto;
-    }
-    #body{
-        width: 100%;
-        height: 100%;
-    }
+@media (max-width: 768px) {
     #page1{
-        width: 100%;
-        height: 100vh;
-    }
-    #page2{
-        width: 100%;
         height: auto;
-    }
-    #page3{
-        width: 100%;
-        height: auto;
-    }
-    #nav{
-        width: 100%;
-        font-size: 50px;
+        min-height: 100svh;
         display: flex;
-        justify-content: space-between;
+        flex-direction: column;
+    }
+    #heading,
+    #sideheading{
+        position: static;
     }
     #heading{
-        position: absolute;
-        top: 30vh;
-        left: 5vh;
+        margin-top: 12vh;
+    }
+    #heading h1{
+        margin-left: 0;
+        font-size: clamp(2rem, 11vw, 3.2rem);
+    }
+    #heading #secondh1{
+        margin-left: 0.75rem;
     }
     #sideheading{
-        position: absolute;
-        top: 45vh;
-        right: 10vh;
+        margin-top: 2.5rem;
+        padding-right: 0;
+    }
+    #nav{
+        padding: 1.25rem 1.1rem;
+    }
+    #sideheading h5,
+    #page1footer a,
+    #page1footer span,
+    #nav a,
+    .dropmenu,
+    .footer-anchor,
+    #footerleft h3{
+        font-size: 0.85rem;
+    }
+    #page1footer{
+        position: static;
+        width: 100%;
+        margin-top: auto;
+        padding: 2.5rem 1.1rem 1.5rem;
+        gap: 0.85rem 1.25rem;
+        flex-wrap: wrap;
     }
     #aboutme{
-        display: flex;
-        flex-direction: column;
+        padding: 3rem 1.1rem;
     }
-    #textabout h5{
-        font-size: 2vw;
+    #imageabout img{
+        width: 148px;
+        height: 148px;
     }
     #textabout p{
-        font-size: 2vw;
-        line-height: 3vw;
-    }
-    #skills h5{
-        font-size: 10px;
-        line-height: 30px;
+        font-size: 1rem;
     }
     #skills{
-        font-size: 10px;
+        margin-left: 1.1rem;
+        margin-right: 1.1rem;
+        font-size: 1.05rem;
     }
-    #nav a{
-        font-size: 4vw;
-    }
-    #sideheading h5{
-        font-size: 3vw;
-    }
-    #page1footer a{
-        font-size: 3vw;
+    #skills h5{
+        font-size: 0.8rem;
     }
     #page3footer{
-        display: flex;
         flex-direction: column;
-        gap: 10px;
+        align-items: flex-start;
+        padding: 1.25rem 1.1rem 1.75rem;
     }
-    #footerleft h3{
-        font-size: 2.5vw;
+    #footerright{
+        flex-wrap: wrap;
+        gap: 0.9rem 1.25rem;
     }
-    .footer-anchor{
-        font-size: 2.5vw;
+    .element{
+        padding-top: 1.1rem;
+        padding-bottom: 1.1rem;
+        gap: 1rem;
     }
-  }
+    .element h1{
+        font-size: clamp(1.45rem, 8vw, 2.4rem);
+    }
+    #projects h1{
+        font-size: clamp(1.8rem, 9vw, 2.8rem);
+    }
+    #elementsection{
+        width: min(92vw, 1200px);
+    }
+    .intro-dialog__panel{
+        width: 94vw;
+        height: 88vh;
+        padding: 4.25rem 1.1rem 1.25rem;
+    }
+    .intro-dialog__close{
+        top: 0.85rem;
+        right: 0.85rem;
+    }
+    .intro-dialog__panel h2{
+        font-size: 2.1rem;
+        margin-bottom: 1.25rem;
+    }
+    #name h1{
+        font-size: 0.82rem;
+        letter-spacing: 0.22em;
+        text-indent: 0.22em;
+    }
+    .custom-loader{
+        width: 86vw;
+    }
+}
+
+@media (max-width: 420px) {
+    .about-actions{
+        width: 100%;
+    }
+    #intro-button,
+    #contact-me-button{
+        flex: 1 1 auto;
+        text-align: center;
+    }
+}

@@ -4,10 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siddharth Dagar Web Developer</title>
+    <title>Siddharth Dagar | Forward Deployed Engineer</title>
     <!-- <link rel="stylesheet" href="loco.css"> -->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="assets/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=responsive">
 </head>
 
 <body>
@@ -24,22 +25,21 @@
                 <a href="#">Siddharth Dagar</a>
 
                 <div class="dropdown">
-                    <a class="dropmenu">MENU +</a>
+                    <button class="dropmenu" type="button" aria-expanded="false" aria-haspopup="true">Menu +</button>
                     <div class="dropdown-content">
-                        <a href="#">STUDY BYTE</a>
-                        <a href="./myProjects.html">PROJECTS</a>
-                        <a href="mailto:sid.dagar0101@gmail.com" target="_blank">CONTACT ME</a>
+                        <a href="./myProjects.html">Projects</a>
+                        <a href="mailto:sid.dagar0101@gmail.com">Contact me</a>
                     </div>
                 </div>
                 
             </div>
             <div id="heading">
                 <div class="bounding">
-                    <h1 class="boundingelem">Full stack</h1>
+                    <h1 class="boundingelem">Forward Deployed</h1>
                 </div>
                 <div class="blocktext">
                     <div class="bounding">
-                        <h1 class="boundingelem" id="secondh1">developer</h1>
+                        <h1 class="boundingelem" id="secondh1">Engineer (FDE)</h1>
                     </div>
                     <div class="bounding">
                         <h5 class="boundingelem">Based in delhi</h5>
@@ -48,15 +48,15 @@
             </div>
             <div id="sideheading">
                 <div class="bounding">
-                    <h5 class="boundingelem">available for full-time</h5>
+                    <h5 class="boundingelem">problem to production</h5>
                 </div>
                 <div class="bounding">
-                    <h5 class="boundingelem">or internships</h5>
+                    <h5 class="boundingelem">software, data, and AI</h5>
                 </div>
             </div>
             <div id="page1footer">
                 <a href="https://drive.google.com/file/d/1c8xtJFQR3RAtIfsADSIfhhrqG4QbRF4A/view?usp=sharing" target="_blank">My Resume<i class="ri-arrow-right-up-fill"></i></a>
-                <a href="#">btech Final Year student<i class="ri-arrow-right-up-fill"></i></a>
+                <span>Open to opportunities</span>
                 <div id="iconset">
                     <div class="circle"><i class="ri-eye-fill"></i></div>
                     <div class="circle"><i class="ri-eye-fill"></i></div>
@@ -72,21 +72,21 @@
                 <a class="element" id="project1"
                     href="https://studynotion-frontend-six-dun.vercel.app/" target="_blank">
                         <h1>study notion</h1>
-                        <img src="assets/project1.png" alt="image 1">
+                        <img src="assets/project1.jpg" alt="Study Notion preview" width="1400" height="822" decoding="async">
 
                     <h5>click</h5>
                 </a>
                 <a class="element" id="project2"
                     href="https://netflixx-gpt-seven.vercel.app/" target="_blank">
                         <h1>netflix-gpt</h1>
-                        <img src="assets/project2.png" alt="image 2">
+                        <img src="assets/project2.jpg" alt="Netflix GPT preview" width="1400" height="709" decoding="async">
                   
                     <h5>click</h5>
                 </a>
                 <a class="element" id="project3"
                     href="https://todo-application-sigma-ten.vercel.app/" target="_blank">
                         <h1>ToDo Application</h1>
-                        <img src="assets/todo.png" alt="image 3">
+                        <img src="assets/todo.jpg" alt="ToDo application preview" width="1400" height="690" decoding="async">
                     <h5>click</h5>
                 </a>
             </div>
@@ -98,29 +98,20 @@
         <div id="page3" data-scroll-section>
             <div id="aboutme">
                 <div id="imageabout">
-                    <img class="image" src="assets/F41A8ED7-F20C-4542-9252-447C20CBB09E_1_201_a.jpeg" alt="my photo">
+                    <img src="assets/portrait-about.jpg?v=4" alt="Portrait of Siddharth Dagar" width="900" height="900" decoding="async">
                 </div>
                 <div id="textabout">
                     <h5>(about me)</h5>
-                    <p> I'm a Full Stack Web Developer with a passion for <br>
-                        creating products that not only look good but also <br>
-                        solve real problems. When I'm not sketching ideas <br>
-                        on paper, you can find me binge-watching a Netflix <br>
-                        series or playing video games. My design philosophy <br>
-                        is simple: make it visually appealing, functional, and <br>
-                        bring a smile to people's faces.  <br>
-                        Inshort, I'm the developer you are looking for !!  <br>
-                        To try and test, hit the button below 👇 </p>
-                            <a href="mailto:sid.dagar0101@gmail.com" target="_blank">
-                                <button id="contact-me-button">
-                                    Let's Talk
-                                </button>
-                            </a>
+                    <p>I'm a Forward Deployed Engineer (FDE) with a passion for creating products that not only look good but also solve real problems. When I'm not sketching ideas on paper, you can find me binge-watching a Netflix series or playing video games. My design philosophy is simple: make it visually appealing, functional, and bring a smile to people's faces. In short, I'm the engineer you are looking for. To try and test, hit the button below 👇</p>
+                    <div class="about-actions">
+                        <button type="button" id="intro-button">The full story</button>
+                        <a id="contact-me-button" href="mailto:sid.dagar0101@gmail.com">Let's Talk</a>
+                    </div>
                 </div>
             </div>
             <div id="skills">
                 <h5>(forgot to mention)</h5>
-                I'm Highly Skilled In : <span class="role"></span>
+                I work across : <span class="role"></span>
             </div>
             <div id="scrollup">
                 <div class="circle2"><i class="ri-eye-close-fill"></i></div>
@@ -128,41 +119,47 @@
             </div>
             <div id="page3footer">
                 <div id="footerleft">
-                    <h3>2023 &copy;</h3>
+                    <h3><span data-year>2026</span> &copy;</h3>
                     <h3 id="clock">time</h3>
                 </div>
                 <div id="footerright">
                     <a class="footer-anchor" href="mailto:sid.dagar0101@gmail.com" target="_blank"><i class="ri-mail-fill"></i>  mail</a>
                     <a class="footer-anchor" href="https://www.linkedin.com/in/siddharthdagar25/" target="_blank"><i class="ri-linkedin-box-fill"></i>  linkedin</a>
-                    <a class="footer-anchor" href="https://twitter.com/siddharthdagar_" target="_blank"><i class="ri-twitter-fill"></i>  Twitter</a></i>
+                    <a class="footer-anchor" href="https://twitter.com/siddharthdagar_" target="_blank"><i class="ri-twitter-fill" aria-hidden="true"></i> Twitter</a>
                     <a class="footer-anchor" href="https://github.com/Siddharth-Dagar-25" target="_blank"><i class="ri-github-fill"></i>  github</a>
                 </div>
             </div>
         </div>
 
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha512-16esztaSRplJROstbIIdwX3N97V1+pZvV33ABoG1H2OyTttBxEGkTsoIVsiP1iaTtM8b3+hu2kB6pQ4Clr5yug==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <!-- <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.min.js"></script> -->
-    <script src="index.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script>
-        var typeData = new Typed(".role", {
-            strings: [
-                "Front-End Development",
-                "JavaScript",
-                "React",
-                "Redux",
-                "Back-End Development",
-                "Node.js",
-                "Express.js",
-                "MongoDB",
-            ],
-            loop: true,
-            typeSpeed: 100,
-            backSpeed: 80,
-            backDelay: 1000,
-        });
-    </script>
+
+    <div id="intro-dialog" class="intro-dialog" hidden>
+        <div class="intro-dialog__backdrop" data-close></div>
+        <div class="intro-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+            <button type="button" class="intro-dialog__close" data-close>Close</button>
+            <h2 id="intro-title">The full story</h2>
+            <div class="intro-copy">
+                <section>
+                    <h3>The FDE track record</h3>
+                    <p>I'm a Forward Deployed Engineer. Hand me a vague client problem, and I'll own it from the initial discovery call through architecture, implementation, and production, across software, data, and applied AI.</p>
+                    <p>After graduating with a B.Tech in Electronics and Communications from NSUT, I joined Sehaj Solutions and delivered two distinct enterprise projects for Dollar Tree. First was the warehouse migration across 850+ tables and multi-terabyte daily loads: converting legacy IBM DB2 queries, scripts, DDL, views, and stored procedures into BigQuery-compatible SQL, paired with a SHA-256 validation engine (reconciling row hashes, counts, and key aggregates) to prove zero data drift at cutover.</p>
+                    <p>Second was modernizing their 20+ year bash ETL estate. I re-platformed ingestion onto parallel Cloud Run instances, built an event-driven scheduling framework on Cloud Scheduler, Pub/Sub, and BigQuery control tables, and moved transformations onto Cloud Composer (Airflow) and Dataform. Owning the framework design and replacing single-threaded runs with dependency-mapped parallel DAGs made batches 37% faster.</p>
+                    <p>Alongside both data engagements, I led two interns from hiring through delivery to ship Google ADK agents on Gemini Enterprise that query warehouse fact tables directly, running the client demos and knowledge transfers myself.</p>
+                </section>
+                <section>
+                    <h3>Full-stack roots and current build</h3>
+                    <p>Before specializing in cloud data and AI, I built full-stack MERN applications and cut web page-open times by up to 85%, so I care just as much about the end-user interface as the backend plumbing.</p>
+                    <p>Right now, I'm channeling my migration and modernization work into an Agentic DW Modernisation Platform (Python, Google ADK, Gemini, dbt, MCP) that automatically translates legacy Bash, SQL, SSIS, and Talend pipelines into tested dbt models on BigQuery.</p>
+                    <p>The work I want is the kind that starts as a question and ends as something running.</p>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha512-16esztaSRplJROstbIIdwX3N97V1+pZvV33ABoG1H2OyTttBxEGkTsoIVsiP1iaTtM8b3+hu2kB6pQ4Clr5yug==" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
+    <script src="site.js?v=utc" defer></script>
+    <script src="home.js?v=loader4" defer></script>
 </body>
 
 </html>
