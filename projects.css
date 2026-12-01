@@ -289,6 +289,12 @@ a:focus-visible::after {
     border-color: black;
 }
 
+.pill-button::after,
+.pill-button:hover::after,
+.pill-button:focus-visible::after{
+    display: none;
+}
+
 .footer-anchor{
     position: relative;
     text-decoration: none;
@@ -336,16 +342,19 @@ a:focus-visible::after {
     color: black;
 }
 
+.button-group a::after,
+.button-group a:hover::after,
+.button-group a:focus-visible::after{
+    display: none;
+}
+
 #button-bottom {
     display: none;
 }
 
 #page3footer{
-    width: 100vw;
-    bottom:2vw;
-    padding: 0 3vw;
-    padding-top: 5vw;
-    padding-bottom: 5vw;
+    width: 100%;
+    padding: 1.15rem clamp(1rem, 3vw, 3rem);
     color: #fff;
     display: flex;
     align-items: center;
